@@ -2,95 +2,98 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* Eventic design system — DigiWallet-inspired.
+   Lime accent on dark canvas, off-white app surface, vibrant gradient cards. */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    /* Surfaces */
+    --background: 240 14% 96%;          /* #f4f4f7 app canvas */
+    --foreground: 240 18% 6%;           /* near-black */
 
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card-foreground: 240 18% 6%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover-foreground: 240 18% 6%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    /* Primary = dark navy/black (sidebar, dark CTAs) */
+    --primary: 240 25% 6%;              /* #0a0a14 */
+    --primary-foreground: 0 0% 100%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 240 10% 92%;
+    --secondary-foreground: 240 18% 6%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 240 10% 94%;
+    --muted-foreground: 240 6% 42%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 240 10% 92%;
+    --accent-foreground: 240 18% 6%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --border: 240 10% 88%;
+    --input: 240 10% 88%;
+    --ring: 73 92% 62%;                 /* lime ring */
 
-    --radius: 0.5rem;
+    --radius: 1rem;
 
-    --sidebar-background: 0 0% 98%;
+    /* Brand accent — lime / chartreuse */
+    --lime: 73 92% 62%;                 /* #d4f54a */
+    --lime-foreground: 240 25% 6%;
 
-    --sidebar-foreground: 240 5.3% 26.1%;
+    /* Category gradient stops */
+    --grad-entertainment-from: 280 85% 55%;
+    --grad-entertainment-to: 320 90% 60%;
+    --grad-business-from: 215 90% 55%;
+    --grad-business-to: 195 90% 55%;
+    --grad-sport-from: 25 95% 55%;
+    --grad-sport-to: 40 95% 60%;
+    --grad-exhibitions-from: 165 75% 45%;
+    --grad-exhibitions-to: 150 70% 50%;
+    --grad-seminars-from: 0 80% 60%;
+    --grad-seminars-to: 340 85% 60%;
+    --grad-default-from: 240 30% 30%;
+    --grad-default-to: 260 40% 40%;
 
-    --sidebar-primary: 240 5.9% 10%;
+    /* Hero promo gradient (purple → fuchsia → pink) */
+    --grad-hero: linear-gradient(135deg, hsl(265 80% 45%), hsl(290 75% 50%), hsl(320 80% 55%));
 
-    --sidebar-primary-foreground: 0 0% 98%;
+    /* Sidebar (dark) */
+    --sidebar-background: 240 25% 6%;
+    --sidebar-foreground: 240 6% 75%;
+    --sidebar-primary: 73 92% 62%;
+    --sidebar-primary-foreground: 240 25% 6%;
+    --sidebar-accent: 240 18% 12%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 240 18% 14%;
+    --sidebar-ring: 73 92% 62%;
 
-    --sidebar-accent: 240 4.8% 95.9%;
-
-    --sidebar-accent-foreground: 240 5.9% 10%;
-
-    --sidebar-border: 220 13% 91%;
-
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --shadow-card: 0 1px 2px hsl(240 18% 6% / 0.04), 0 8px 24px -12px hsl(240 18% 6% / 0.12);
+    --shadow-elevated: 0 10px 40px -12px hsl(240 18% 6% / 0.25);
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    --background: 240 25% 6%;
+    --foreground: 0 0% 98%;
+    --card: 240 22% 9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 22% 9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 73 92% 62%;
+    --primary-foreground: 240 25% 6%;
+    --secondary: 240 18% 14%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 18% 14%;
+    --muted-foreground: 240 6% 65%;
+    --accent: 240 18% 14%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 18% 16%;
+    --input: 240 18% 16%;
+    --ring: 73 92% 62%;
   }
 }
 
@@ -100,6 +103,43 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+@layer utilities {
+  .gradient-hero {
+    background: var(--grad-hero);
+  }
+  .gradient-entertainment {
+    background: linear-gradient(135deg, hsl(var(--grad-entertainment-from)), hsl(var(--grad-entertainment-to)));
+  }
+  .gradient-business {
+    background: linear-gradient(135deg, hsl(var(--grad-business-from)), hsl(var(--grad-business-to)));
+  }
+  .gradient-sport {
+    background: linear-gradient(135deg, hsl(var(--grad-sport-from)), hsl(var(--grad-sport-to)));
+  }
+  .gradient-exhibitions {
+    background: linear-gradient(135deg, hsl(var(--grad-exhibitions-from)), hsl(var(--grad-exhibitions-to)));
+  }
+  .gradient-seminars {
+    background: linear-gradient(135deg, hsl(var(--grad-seminars-from)), hsl(var(--grad-seminars-to)));
+  }
+  .gradient-default {
+    background: linear-gradient(135deg, hsl(var(--grad-default-from)), hsl(var(--grad-default-to)));
+  }
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+  .shadow-elevated {
+    box-shadow: var(--shadow-elevated);
   }
 }
