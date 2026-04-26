@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { api, getToken, setToken } from "./api";
+import { DEMO_MODE, DEMO_USER } from "./mockData";
 
 export type Role = "user" | "organizer" | "admin";
 
@@ -44,6 +45,7 @@ const USER_KEY = "eventic.user";
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(() => {
+    if (DEMO_MODE) return DEMO_USER;
     const raw = localStorage.getItem(USER_KEY);
     return raw ? (JSON.parse(raw) as AuthUser) : null;
   });
