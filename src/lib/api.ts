@@ -1,4 +1,4 @@
-const RAW = (import.meta.env.VITE_API_URL as string | undefined) || "http://localhost:3000";
+const RAW = (import.meta.env.VITE_API_URL as string | undefined) || "/api";
 export const API_BASE = RAW.replace(/\/$/, "");
 
 const TOKEN_KEY = "eventic.token";
