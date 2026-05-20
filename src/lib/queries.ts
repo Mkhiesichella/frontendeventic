@@ -177,3 +177,14 @@ export function useUsers() {
     },
   });
 }
+
+export function useUpdateTicket() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, ...body }: Partial<Ticket> & { id: number }) => {
+      if (DEMO_MODE) return delay({ id, ...body } as Ticket);
+      return api<Ticket>(`/tickets/${id}`, { method: "PUT", body });
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: ["tickets"] }),
+  });
+}

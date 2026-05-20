@@ -1,5 +1,6 @@
+import { useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
-import { useTickets, useEvents } from "@/lib/queries";
+import { useTickets, useEvents, useUpdateTicket } from "@/lib/queries";
 import { useAuth } from "@/lib/auth";
 import { categoryGradient, categoryKey } from "@/lib/categoryStyle";
 import { CalendarDays, MapPin, Ticket as TicketIcon } from "lucide-react";
@@ -8,10 +9,26 @@ export default function MyTickets() {
   const { user } = useAuth();
   const tk = useTickets();
   const ev = useEvents();
+  const updateTicket = useUpdateTicket();
+
+  const [editingId, setEditingId] = useState<number | null>(null);
+  const [inputVal, setInputVal] = useState("");
+  const [error, setError] = useState("");
 
   const tickets = (tk.data || []).filter(
     (t) => !user || t.attendee_email === user.email
   );
+
+  const handleCheckin = async (id: number) => {
+    if (inputVal.trim().toLowerCase() !== "already check in") {
+      setError('Ketik "already check in" untuk konfirmasi');
+      return;
+    }
+    await updateTicket.mutateAsync({ id, checkin_status: true });
+    setEditingId(null);
+    setInputVal("");
+    setError("");
+  };
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
@@ -60,10 +77,52 @@ export default function MyTickets() {
                   </div>
                   <div className="mt-auto flex items-center justify-between pt-4 text-sm">
                     <span className="font-semibold">Rp {Number(t.price).toLocaleString("id-ID")}</span>
-                    <span className={`rounded-full px-2.5 py-1 text-xs font-medium ${t.checkin_status ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700"}`}>
-                      {t.checkin_status ? "Checked in" : "Not checked in"}
-                    </span>
+                    <div className="flex items-center gap-2">
+                      <span className={`rounded-full px-2.5 py-1 text-xs font-medium ${t.checkin_status ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700"}`}>
+                        {t.checkin_status ? "Checked in" : "Not checked in"}
+                      </span>
+                      {!t.checkin_status && (
+                        <button
+                          onClick={() => { setEditingId(t.id); setInputVal(""); setError(""); }}
+                          className="rounded-full border border-border px-2.5 py-1 text-xs font-medium hover:bg-muted transition-colors"
+                        >
+                          Check in
+                        </button>
+                      )}
+                    </div>
                   </div>
+
+                  {/* Check in confirmation form */}
+                  {editingId === t.id && (
+                    <div className="mt-4 rounded-xl border border-border bg-muted/40 p-4">
+                      <p className="mb-2 text-xs text-muted-foreground">
+                        Ketik <span className="font-mono font-semibold text-foreground">already check in</span> untuk konfirmasi
+                      </p>
+                      <div className="flex gap-2">
+                        <input
+                          type="text"
+                          value={inputVal}
+                          onChange={(e) => setInputVal(e.target.value)}
+                          placeholder="already check in"
+                          className="flex-1 rounded-lg border border-border bg-background px-3 py-1.5 text-sm outline-none focus:ring-2 focus:ring-primary"
+                        />
+                        <button
+                          onClick={() => handleCheckin(t.id)}
+                          disabled={updateTicket.isPending}
+                          className="rounded-lg bg-emerald-600 px-4 py-1.5 text-xs font-semibold text-white hover:bg-emerald-700 disabled:opacity-50 transition-colors"
+                        >
+                          {updateTicket.isPending ? "..." : "Konfirmasi"}
+                        </button>
+                        <button
+                          onClick={() => { setEditingId(null); setError(""); }}
+                          className="rounded-lg border border-border px-3 py-1.5 text-xs hover:bg-muted transition-colors"
+                        >
+                          Batal
+                        </button>
+                      </div>
+                      {error && <p className="mt-1.5 text-xs text-red-500">{error}</p>}
+                    </div>
+                  )}
                 </div>
                 <div className="grid place-items-center border-t border-dashed border-border bg-muted/40 p-6 sm:border-l sm:border-t-0">
                   <div className="rounded-xl bg-white p-3">
